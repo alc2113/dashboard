@@ -1529,7 +1529,7 @@ function dealsShellHtml() {
       <h2>Scorecard <span id="dealsScoreTitle" style="font-weight:400;color:var(--muted);"></span></h2>
       <div style="overflow-x:auto">
         <table class="deals-tbl" id="dealsScoreTable">
-          <thead><tr><th>Channel</th><th>Deals</th><th>Won</th><th>Win Rate</th><th>Won Value</th><th>Spend</th><th>Cost / Won</th><th>Value per $1</th></tr></thead>
+          <thead><tr><th>Channel</th><th>Deals</th><th>Won</th><th title="Deals that are neither won nor lost yet">Open</th><th>Win Rate</th><th>Won Value</th><th>Spend</th><th>Cost / Won</th><th>Value per $1</th></tr></thead>
           <tbody id="dealsScoreBody"></tbody>
         </table>
       </div>
@@ -1577,7 +1577,7 @@ function dealsShellHtml() {
       </h2>
       <div style="overflow-x:auto">
         <table class="deals-tbl" id="dealsDimTable">
-          <thead><tr><th>Row</th><th>Platform</th><th>Deals</th><th>Lead Call</th><th>Proposal</th><th>Won</th><th>Win Rate</th><th>Won Value</th><th>Spend</th><th>Cost / Won</th><th>Value per $1</th></tr></thead>
+          <thead><tr><th>Row</th><th>Platform</th><th>Deals</th><th>Lead Call</th><th>Proposal</th><th>Won</th><th title="Deals that are neither won nor lost yet">Open</th><th>Win Rate</th><th>Won Value</th><th>Spend</th><th>Cost / Won</th><th>Value per $1</th></tr></thead>
           <tbody id="dealsDimBody"></tbody>
         </table>
       </div>
@@ -1661,7 +1661,7 @@ function renderDeals() {
   var sMax = { wonValue: Math.max(score.google.wonValue, score.meta.wonValue), spend: Math.max(score.google.spend, score.meta.spend) };
   document.getElementById('dealsScoreBody').innerHTML = [['Google (Paid search)', score.google], ['Meta (Paid social)', score.meta], ['All paid', score.all]].map(function(x, i) {
     var a = x[1];
-    return '<tr' + (i === 2 ? ' style="font-weight:600;"' : '') + '><td>' + x[0] + '</td><td>' + num(a.deals) + '</td><td>' + num(a.won) +
+    return '<tr' + (i === 2 ? ' style="font-weight:600;"' : '') + '><td>' + x[0] + '</td><td>' + num(a.deals) + '</td><td>' + num(a.won) + '</td><td>' + num(a.open) +
       '</td><td>' + (a.deals ? (100 * a.won / a.deals).toFixed(0) + '%' : '') + '</td>' + dealsMetricCells(a, i === 2 ? { wonValue: 0, spend: 0 } : sMax) + '</tr>';
   }).join('');
 
@@ -1707,6 +1707,7 @@ function renderDeals() {
   var metrics = [
     { k: 'deals', label: 'Deals created', f: function(a) { return num(a.deals); } },
     { k: 'won', label: 'Won so far', f: function(a) { return num(a.won); } },
+    { k: 'open', label: 'Still open', f: function(a) { return num(a.open); } },
     { k: 'wr', label: 'Win rate', f: function(a) { return a.deals ? (100 * a.won / a.deals).toFixed(0) + '%' : ''; } },
     { k: 'wonValue', label: 'Won value', f: function(a) { return a.wonValue ? money(a.wonValue) : ''; }, bar: true },
     { k: 'spend', label: 'Spend', f: function(a) { return a.spend ? money(a.spend) : ''; }, bar: true },
@@ -1797,9 +1798,9 @@ function renderDeals() {
   document.getElementById('dealsDimBody').innerHTML = bKeys.map(function(k) {
     var a = brows[k], m = bMeta[k];
     return '<tr><td>' + dealsEsc(m.label) + '</td><td style="color:' + DEALS_COLORS[m.plat.toLowerCase()] + ';">' + m.plat + '</td>' +
-      dealsBar(a.deals, bMax.deals, num(a.deals)) + '<td>' + num(a.lead) + '</td><td>' + num(a.prop) + '</td><td>' + num(a.won) +
+      dealsBar(a.deals, bMax.deals, num(a.deals)) + '<td>' + num(a.lead) + '</td><td>' + num(a.prop) + '</td><td>' + num(a.won) + '</td><td>' + num(a.open) +
       '</td><td>' + (a.deals ? (100 * a.won / a.deals).toFixed(0) + '%' : '') + '</td>' + dealsMetricCells(a, bMax) + '</tr>';
-  }).join('') || '<tr><td colspan="11" style="color:var(--muted);">Nothing in the window.</td></tr>';
+  }).join('') || '<tr><td colspan="12" style="color:var(--muted);">Nothing in the window.</td></tr>';
 }
 
 /* ── Keywords (Google layer only; ported from sog.html). Date-filtered; the campaign, ad set and
