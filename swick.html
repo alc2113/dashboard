@@ -424,8 +424,8 @@ table.data tbody td.group-start{border-left:2px solid #b8a99c;}
 
 <div class="footer">
   Powered by Cassa Strategy ·
-  <a href="https://docs.google.com/spreadsheets/d/1am6CL085IzOawGoZXXm_3S83HuxEpzkoZHtxcsOxdRU/edit" target="_blank">Source sheet</a> ·
-  Refreshed nightly by <code>cassa-swick-pnl-weekly</code>
+  <a href="https://docs.google.com/spreadsheets/d/174bcGn73-itGKz8IHRjSnWYZ2ymF3lnuryrIQfLGRyc/edit" target="_blank">Source sheet</a> ·
+  Data as of 12-10-2026
 </div>
 
 <script>
@@ -435,7 +435,7 @@ table.data tbody td.group-start{border-left:2px solid #b8a99c;}
    ================================================================ */
 
 // ─── Constants ──────────────────────────────────────────────────
-const SHEET_ID = '1am6CL085IzOawGoZXXm_3S83HuxEpzkoZHtxcsOxdRU';
+const SHEET_ID = '174bcGn73-itGKz8IHRjSnWYZ2ymF3lnuryrIQfLGRyc';
 const PASSWORD = 'swick2026';
 
 const PALETTE = {
@@ -454,16 +454,16 @@ const PALETTE = {
 // silently drops rows whose first cell mismatches the inferred column type
 // (e.g. the "2026-05" header row in P&L History gets eaten).
 const TABS = {
-  dashboard:      { name: 'Dashboard',          gid: 2085482188 },
-  daily_summary:  { name: 'Daily Summary',      gid:  505953700 },
-  monthly_pnl:    { name: 'Monthly P&L',        gid:  243060319 },
-  pnl_history:    { name: 'P&L History',        gid: 1151360545 },
-  annual:         { name: 'Annual Summary',     gid: 1625089856 },
-  yoy:            { name: 'YoY Comparison',     gid: 2063593454 },
-  forecast:       { name: 'Forecast',           gid:  575205674 },
-  club_tracker:   { name: 'Wine Club Tracker',  gid:  839578573 },
-  membership:     { name: 'Membership History', gid: 1321485144 },
-  release_config: { name: 'Release Config',     gid:  689960804 },
+  dashboard:      { name: 'Dashboard',          gid:          0 },
+  daily_summary:  { name: 'Daily Summary',      gid: 2136188505 },
+  monthly_pnl:    { name: 'Monthly P&L',        gid:   11361207 },
+  pnl_history:    { name: 'P&L History',        gid:   34572373 },
+  annual:         { name: 'Annual Summary',     gid:  852865354 },
+  yoy:            { name: 'YoY Comparison',     gid: 1008490241 },
+  forecast:       { name: 'Forecast',           gid: 1270631658 },
+  club_tracker:   { name: 'Wine Club Tracker',  gid:   11002318 },
+  membership:     { name: 'Membership History', gid: 1970867358 },
+  release_config: { name: 'Release Config',     gid: 1135942255 },
 };
 
 // ─── Globals ────────────────────────────────────────────────────
